@@ -52,7 +52,7 @@ export default function CodeViewer({
             showLineNumbers={true}
             wrapLines
             lineProps={highlightLine}
-            className="bg-zinc-900 rounded">
+            className="bg-zinc-900 rounded w-fit">
             {shiftOrSearch}
           </SyntaxHighlighter>
         </div>
