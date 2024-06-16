@@ -1,0 +1,56 @@
+function shiftOrSearch(text, pattern) {
+    const results = [];
+
+    if(pattern.length === 0){
+        console.error("Patrón vacío.");
+        return results;
+    }
+
+    if(pattern.length > 31){
+        console.error("Patrón demasiado largo.");
+        return undefined;
+    }
+
+    const bitmask = createBitMaskArr(pattern);
+    const patternMask = bitmask[0];
+    const patternIndex = bitmask[1];
+
+    for(let i = 0; i < text.length; i++){
+        const char = text[i];
+
+        let bitmaskIndex = patternIndex[char];
+        if(bitmaskIndex === undefined){
+            bitmaskIndex = 1;
+        }
+
+        patternMask[0] |= patternMask[bitmaskIndex];
+        patternMask[0] <<= 1;
+
+        if ((patternMask[0] & (1 << pattern.length)) == 0){
+           results.push(i - pattern.length + 1)
+        }
+    }
+
+    return results;
+}
+
+function createBitMaskArr(pattern){
+    const patternIndex = [];
+    const patternMask = new Uint32Array(pattern.length + 2);
+
+    patternMask[0] = ~1;
+    patternMask[1] = ~0;
+
+    for(let i = 0; i < pattern.length; i++){
+        const char = pattern[i];
+
+        if(patternIndex[char] === undefined){
+            patternIndex[char] = i + 2;
+            patternMask[i + 2] = ~0;
+        }
+
+        patternMask[patternIndex[char]] &= ~(1 << i);
+    }
+
+    return [patternMask, patternIndex]
+}
