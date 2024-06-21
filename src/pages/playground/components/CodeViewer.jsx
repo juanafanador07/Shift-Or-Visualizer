@@ -1,18 +1,22 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SyntaxHighlighter from 'react-syntax-highlighter';
-import { stackoverflowDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
+import codeHighlightStyle from "../assets/codeHighlightStyle";
 import shiftOrSearch from "../assets/shiftOrSearch.txt?raw"
 export default function CodeViewer({
   step = null
 }) {
   const lineRef = useRef();
+  const parentRef = useRef();
 
   function scrollToLine() {
-    const { current } = lineRef;
-    if (current) {
-      const scroll = window.scrollY;
-      current.scrollIntoView({ behavior: "smooth", block: "start" })
-      window.scroll(0, scroll)
+    const line = lineRef.current;
+    const parent = parentRef.current;
+
+    if (line && parent) {
+      parent.scroll({
+        top: line.offsetTop,
+        behavior: "smooth"
+      })
     }
   }
 
@@ -31,10 +35,8 @@ export default function CodeViewer({
   }
 
   useEffect(() => {
-    scrollToLine()
+    scrollToLine();
   }, [step])
-
-
 
   return (
     <div>
@@ -42,19 +44,22 @@ export default function CodeViewer({
       <div className="bg-zinc-900 rounded-md">
         {
           step
-            ? <div className="bg-emerald-900 p-4 rounded-md">{step.explanation}</div>
+            ? <div
+              className="bg-emerald-900 p-4 rounded-md"
+            >{step.explanation}</div>
             : ""
         }
-        <div className={`my-4 max-h-96 overflow-auto ${!step ? "pt-4" : ""}`}>
+        <div ref={parentRef} className="relative max-h-96 overflow-auto mt-4">
           <SyntaxHighlighter
             language="javascript"
-            style={stackoverflowDark}
+            style={codeHighlightStyle}
             showLineNumbers={true}
             wrapLines
             lineProps={highlightLine}
-            className="bg-zinc-900 rounded w-fit">
+            className="bg-zinc-900 rounded w-full min-w-fit">
             {shiftOrSearch}
           </SyntaxHighlighter>
+          <div className="h-80"></div>
         </div>
       </div>
     </div>

@@ -69,7 +69,6 @@ export default function Playground() {
                 Iniciar
               </Button>
               : <>
-                <BitsTable bitmask={steps[currentStep].bitmask} />
                 <div className="flex justify-between mt-4 flex-col md:flex-row">
                   <div>
                     <div className="grid grid-cols-4 gap-4">
@@ -97,6 +96,7 @@ export default function Playground() {
                     </Button>
                   </div>
                 </div>
+                <BitsTable bitmask={steps[currentStep].bitmask} />
               </>
           }
 

@@ -3,11 +3,11 @@ export default function BitsTable({
 }) {
 
     const cellStyle = "border-2 border-zinc-600 p-1";
-    const valueCellStyle = `${cellStyle} font-mono text-center tracking-wide`;
+    const valueCellStyle = `${cellStyle} font-mono text-center tracking-widest`;
 
     return (
         bitmask ?
-            <div>
+            <div className="mt-4">
                 <h2 className="font-bold mb-2">Tabla de Máscara de bits</h2>
                 <div  className="bg-zinc-900 p-4">
                     <table className="w-full border-2">

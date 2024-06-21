@@ -7,21 +7,29 @@ export default function Input({
     label = "",
     subText = "",
     disabled = false,
-    highlightLoop = [],
+    highlightLoop = -1,
     highlightMatches = [],
     patternLength = 0,
     setParentValue = () => { },
 }) {
     const [value, setValue] = useState("");
     const inputClasses = "bg-zinc-900 p-2 rounded-md w-full box-border font-mono";
+    const matches = [];
+
+    for(const m of highlightMatches){
+        for(let i = 0; i < patternLength; i++){
+            const val = m + i;
+            if(matches.length === 0 || matches[matches.length - 1] < val){
+                matches.push(val);
+            }
+        }
+    }
 
     useEffect(() => {
         setParentValue(value);
     }, [value])
 
     let charPosition = -1;
-    let charCounter = 0;
-
     return (
         <div className="mb-5">
             <label htmlFor={name} className="block font-bold mb-2">{label}</label>
@@ -51,23 +59,19 @@ export default function Input({
                             return (
                                 <div key={i}>
                                     {line.split("").map((char, j) => {
-                                        let isMatch = charCounter > 0;
-                                        if(charCounter === 0){
-                                            isMatch = highlightMatches.includes(charPosition);
+                                        let styles = "";
 
-                                            if(isMatch){
-                                                charCounter = patternLength - 1;
-                                            }
-                                        } else {
-                                            charCounter--;
+                                        if(charPosition === matches[0]){
+                                            matches.shift();
+                                            styles = "bg-emerald-600"
                                         }
 
-                                        const isLoop = highlightLoop !== null && charPosition === highlightLoop;
-                                        const matchStyles = isMatch ? "bg-emerald-600" : "";
-                                        const loopStyles = isLoop ? "bg-zinc-500" : "";
+                                        if(charPosition === highlightLoop){
+                                            styles = "bg-amber-600"
+                                        }
 
                                         charPosition++;
-                                        return <span key={j} className={`${matchStyles} ${loopStyles}`}>{char}</span>
+                                        return <span key={j} className={styles}>{char}</span>
                                     })}
                                 </div>
                             )
