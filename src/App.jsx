@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import {
   Routes,
   Route,
@@ -9,29 +8,15 @@ import Complexity from "./pages/complexity/Complexity";
 import Algorithm from "./pages/algorithm/Algorithm";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import getLocalStorageTheme from "./hooks/getLocalStorageTheme";
 
 export default function App() {
-  const [appTheme, setAppTheme] = useState("light");
-
-  useEffect(() => {
-    let theme = localStorage.getItem("theme");
-    if (!theme) {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        theme = "dark";
-      } else {
-        theme = "light";
-      }
-
-      localStorage.setItem("theme", theme); 
-    }
-
-    setAppTheme(theme);
-  }, [])
+  const [appTheme, setAppTheme] = getLocalStorageTheme();
 
   return (
     <HashRouter className>
       <div className={`${appTheme} transition dark:bg-zinc-950 dark:text-zinc-100 text-slate-950 bg-slate-100 flex flex-col justify-between min-h-screen`}>
-        <Header />
+        <Header appTheme={appTheme} setAppTheme={setAppTheme} />
         <main className="w-11/12 mx-auto max-w-screen-2xl">
           <Routes>
             <Route path="/" element={<Playground />} />

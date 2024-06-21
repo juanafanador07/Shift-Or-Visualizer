@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import shiftOrSearch from "../assets/shiftOrSearch.txt?raw";
-import "../assets/CodeViewer.css";
+import "../assets/css/CodeViewer.css";
 
 export default function CodeViewer({
   step = null
