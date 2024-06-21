@@ -13,7 +13,7 @@ export default function Input({
     setParentValue = () => { },
 }) {
     const [value, setValue] = useState("");
-    const inputClasses = "bg-zinc-900 p-2 rounded-md w-full box-border font-mono";
+    const inputClasses = "bg-zinc-900 p-2 rounded-md w-full box-border font-mono focus:outline outline-zinc-800 transition";
     const matches = [];
 
     for(const m of highlightMatches){

@@ -12,14 +12,16 @@ import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <HashRouter>
-        <Header />
+    <HashRouter className>
+      <Header />
+      <main className="w-11/12 mx-auto max-w-screen-2xl">
         <Routes>
-          <Route path="/" element={<Playground/>} />
-          <Route path="/complexity" element={<Complexity/>} />
-          <Route path="/algorithm" element={<Algorithm/>} />
+          <Route path="/" element={<Playground />} />
+          <Route path="/complexity" element={<Complexity />} />
+          <Route path="/algorithm" element={<Algorithm />} />
         </Routes>
-        <Footer />
+      </main>
+      <Footer />
     </HashRouter>
   );
 }

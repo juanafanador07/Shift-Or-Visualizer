@@ -59,7 +59,9 @@ export default function CodeViewer({
             className="bg-zinc-900 rounded w-full min-w-fit">
             {shiftOrSearch}
           </SyntaxHighlighter>
-          <div className="h-80"></div>
+          {
+            step ? <div className="h-80"></div> : ""
+          }
         </div>
       </div>
     </div>
