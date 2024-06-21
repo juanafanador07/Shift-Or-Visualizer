@@ -13,7 +13,7 @@ export default function Input({
     setParentValue = () => { },
 }) {
     const [value, setValue] = useState("");
-    const inputClasses = "bg-zinc-900 p-2 rounded-md w-full box-border font-mono focus:outline outline-zinc-800 transition";
+    const inputClasses = "p-2 rounded-md w-full box-border font-mono dark:bg-zinc-900 bg-slate-200 focus:outline outline-slate-400 dark:outline-zinc-800 transition";
     const matches = [];
 
     for(const m of highlightMatches){
@@ -63,11 +63,11 @@ export default function Input({
 
                                         if(charPosition === matches[0]){
                                             matches.shift();
-                                            styles = "bg-emerald-600"
+                                            styles = "dark:bg-emerald-600 bg-emerald-500"
                                         }
 
                                         if(charPosition === highlightLoop){
-                                            styles = "bg-amber-600"
+                                            styles = "dark:bg-amber-600 bg-amber-500"
                                         }
 
                                         charPosition++;

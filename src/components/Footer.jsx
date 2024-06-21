@@ -5,7 +5,7 @@ export default function Footer() {
     const linkStyle = "inline-block text-emerald-600 hover:underline hover:scale-105 underline-offset-2 decoration-2 transition";
 
     return (
-        <footer class="bg-zinc-900 py-6">
+        <footer class="dark:bg-zinc-900 bg-slate-200 py-6">
             <div className="w-11/12 mx-auto max-w-screen-2xl flex items-center justify-evenly flex-col gap-10 sm:gap-4 sm:flex-row lg:justify-between">
                 <div className="flex flex-col gap-5 lg:flex-row lg:gap-16">
                     <p className="text-center lg:text-left">Desarrollador Por:</p>

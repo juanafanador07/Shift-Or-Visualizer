@@ -9,7 +9,7 @@ export default function BitsTable({
         bitmask ?
             <div className="mt-4">
                 <h2 className="font-bold mb-2">Tabla de Máscara de bits</h2>
-                <div  className="bg-zinc-900 p-4">
+                <div  className="dark:bg-zinc-900 bg-slate-200 p-4 rounded">
                     <table className="w-full border-2">
                         <thead>
                             <tr>

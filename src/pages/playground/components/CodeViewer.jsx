@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import SyntaxHighlighter from 'react-syntax-highlighter';
-import codeHighlightStyle from "../assets/codeHighlightStyle";
-import shiftOrSearch from "../assets/shiftOrSearch.txt?raw"
+import shiftOrSearch from "../assets/shiftOrSearch.txt?raw";
+import "../assets/CodeViewer.css";
+
 export default function CodeViewer({
   step = null
 }) {
@@ -25,7 +26,7 @@ export default function CodeViewer({
     let shouldHighlight = step && step.line === lineNumber
 
     if (shouldHighlight) {
-      className += "bg-emerald-900"
+      className += "bg-emerald-300 dark:bg-emerald-900"
     }
 
     return {
@@ -41,22 +42,22 @@ export default function CodeViewer({
   return (
     <div>
       <h2 className="font-bold mb-2">Ejecución</h2>
-      <div className="bg-zinc-900 rounded-md">
+      <div className="dark:bg-zinc-900 bg-slate-200 rounded-md">
         {
           step
             ? <div
-              className="bg-emerald-900 p-4 rounded-md"
+              className="dark:bg-emerald-900 bg-emerald-600 text-zinc-100 p-4 rounded-md"
             >{step.explanation}</div>
             : ""
         }
         <div ref={parentRef} className="relative max-h-96 overflow-auto mt-4">
           <SyntaxHighlighter
             language="javascript"
-            style={codeHighlightStyle}
             showLineNumbers={true}
             wrapLines
+            useInlineStyles={false}
             lineProps={highlightLine}
-            className="bg-zinc-900 rounded w-full min-w-fit">
+            className="rounded w-full min-w-fit">
             {shiftOrSearch}
           </SyntaxHighlighter>
           {
