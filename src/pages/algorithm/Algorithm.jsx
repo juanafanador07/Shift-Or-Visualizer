@@ -3,8 +3,8 @@ import React from 'react';
 const Algorithm = () => {
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6"> Video Algoritmo Shift Or</h1>
-      <p className="text-lg mb-4">
+      <h1 className="text-center font-bold text-2xl my-6">Video Algoritmo Shift Or</h1>
+      <p className="text-lg my-4">
         El algoritmo Shift Or es una técnica eficiente para la búsqueda de patrones en textos.
         Este video explica su funcionamiento y aplicaciones.
       </p>

@@ -11,7 +11,7 @@ export default function getExecution(text, pattern) {
 function shiftOrSearch(text, pattern, steps) {
     steps.push({
         line: 1,
-        explanation: "Se invoca el método shiftOrSearch.",
+        explanation: "Se invoca el método shiftOrSearch(text, pattern).",
         bitmask: null,
         matches: [],
         loopText: -1,
@@ -89,7 +89,7 @@ function shiftOrSearch(text, pattern, steps) {
 
     steps.push({
         line: 14,
-        explanation: `Llamar al método createBitMaskArr()`,
+        explanation: `Llamar al método createBitMaskArr(pattern)`,
         bitmask: null,
         matches: [],
         loopText: -1,
@@ -98,7 +98,7 @@ function shiftOrSearch(text, pattern, steps) {
     const bitmask = createBitMaskArr(pattern, steps);
     steps.push({
         line: 15,
-        explanation: "Se crea una variable patternMask para almacenar las máscaras de bits creadas por el método createBitMaskArr(pattern, steps).",
+        explanation: "Se crea una variable patternMask para almacenar las máscaras de bits creadas por el método createBitMaskArr(pattern).",
         bitmask: {
             patternMask: [...bitmask[0]],
             patternIndex: {...bitmask[1]}
@@ -110,7 +110,7 @@ function shiftOrSearch(text, pattern, steps) {
     const patternMask = bitmask[0];
     steps.push({
         line: 16,
-        explanation: "Se crea una variable patternIndex para almacenar los índices de las máscaras de bits creadas por el método createBitMaskArr(pattern, steps).",
+        explanation: "Se crea una variable patternIndex para almacenar los índices de las máscaras de bits creadas por el método createBitMaskArr(pattern).",
         bitmask: {
             patternMask: [...bitmask[0]],
             patternIndex: {...bitmask[1]}
@@ -135,7 +135,7 @@ function shiftOrSearch(text, pattern, steps) {
     for (let i = 0; i < text.length; i++) {
         steps.push({
             line: 19,
-            explanation: "Se obtiene el caracter actual.",
+            explanation: "Se obtiene el carácter actual.",
             bitmask: {
                 patternMask: [...patternMask],
                 patternIndex: {...patternIndex}
@@ -149,7 +149,7 @@ function shiftOrSearch(text, pattern, steps) {
         // Obtener el índice de la máscara de bits
         steps.push({
             line: 21,
-            explanation: `Se obtiene el índice de la máscara de bits correspondiente al caracter ${char}.`,
+            explanation: `Se obtiene el índice de la máscara de bits correspondiente al carácter ${char}.`,
             bitmask: {
                 patternMask: [...patternMask],
                 patternIndex: {...patternIndex}
@@ -173,7 +173,7 @@ function shiftOrSearch(text, pattern, steps) {
         if (bitmaskIndex === undefined) {
             steps.push({
                 line: 23,
-                explanation: `En este caso, no existe una máscara de bits para el caracter ${char}, así que se define el índice como 1, para obtener la máscara de bits por defecto.`,
+                explanation: `En este caso, no existe una máscara de bits para el carácter ${char}, así que se define el índice como 1, para obtener la máscara de bits por defecto.`,
                 bitmask: {
                     patternMask: [...patternMask],
                     patternIndex: {...patternIndex}
@@ -188,7 +188,7 @@ function shiftOrSearch(text, pattern, steps) {
         // Operaciones de bits
         steps.push({
             line: 26,
-            explanation: `Se realiza un OR entre el patrón actual, que en este caso es ${patternMask[0].toString(2)}, y la máscara de bits del caracter ${char}, el cual es ${patternMask[bitmaskIndex].toString(2)}.`,
+            explanation: `Se realiza un OR entre el patrón actual, que en este caso es ${patternMask[0].toString(2)}, y la máscara de bits del carácter ${char}, el cual es ${patternMask[bitmaskIndex].toString(2)}.`,
             bitmask: {
                 patternMask: [...patternMask],
                 patternIndex: {...patternIndex}
@@ -256,7 +256,7 @@ function shiftOrSearch(text, pattern, steps) {
 function createBitMaskArr(pattern, steps) {
     steps.push({
         line: 37,
-        explanation: "Se invoca el método createBitMaskArr",
+        explanation: "Se invoca el método createBitMaskArr(pattern).",
         bitmask: null,
         matches: [],
         loopText: -1,
@@ -265,7 +265,7 @@ function createBitMaskArr(pattern, steps) {
 
     steps.push({
         line: 38,
-        explanation: "Se crea el arreglo patternIndex, el cual funciona como un map, donde la clave es un caracter, y el valor es el índice de su respectiva máscara de bits en patternMask",
+        explanation: "Se crea el arreglo patternIndex, el cual funciona como un map, donde la clave es un carácter, y el valor es el índice de su respectiva máscara de bits en patternMask",
         bitmask: null,
         matches: [],
         loopText: -1,
@@ -274,7 +274,7 @@ function createBitMaskArr(pattern, steps) {
     const patternIndex = []; // Map que almacena [caracter] -> indice en patternMask
     steps.push({
         line: 39,
-        explanation: "Se crea el arreglo patternMask, el cual va a contener las máscaras de bits de los caracteres. La posición 0 va a manejar la máscara de bits actual, lo que en este algoritmo llamamos R. La posición 1 va a contener la máscara de bits predeterminada en caso de exista un caracter en el texto que no esté en el patrón. Hay que tener en cuenta que se usa Uint32Array para crear el arreglo, ya que de esta forma podemos trabajar en JavaScript con un arreglo de números sin signo de 32 bits.",
+        explanation: "Se crea el arreglo patternMask, el cual va a contener las máscaras de bits de los caracteres. La posición 0 va a manejar la máscara de bits actual, lo que en este algoritmo llamamos R. La posición 1 va a contener la máscara de bits predeterminada en caso de exista un carácter en el texto que no esté en el patrón. Hay que tener en cuenta que se usa Uint32Array para crear el arreglo, ya que de esta forma podemos trabajar en JavaScript con un arreglo de números sin signo de 32 bits.",
         bitmask: null,
         matches: [],
         loopText: -1,
@@ -322,7 +322,7 @@ function createBitMaskArr(pattern, steps) {
     for (let i = 0; i < pattern.length; i++) {
         steps.push({
             line: 45,
-            explanation: `Se obtiene el caracter actual, en este caso es ${pattern[i]}`,
+            explanation: `Se obtiene el carácter actual, en este caso es ${pattern[i]}`,
             bitmask: {
                 patternMask: [...patternMask],
                 patternIndex: {...patternIndex}
@@ -335,7 +335,7 @@ function createBitMaskArr(pattern, steps) {
 
         steps.push({
             line: 47,
-            explanation: `Verificar si el caracter ya se encuentra indexado en patternIndex.`,
+            explanation: `Verificar si el carácter ya se encuentra indexado en patternIndex.`,
             bitmask: {
                 patternMask: [...patternMask],
                 patternIndex: {...patternIndex}

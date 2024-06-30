@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBackwardFast, faBackwardStep, faForwardFast, faForwardStep, faPlay, faRotateRight } from "@fortawesome/free-solid-svg-icons";
-import getExecution from "./hooks/getExecution"
+import getExecution from "../../backend/getExecution"
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 import CodeViewer from "./components/CodeViewer";
